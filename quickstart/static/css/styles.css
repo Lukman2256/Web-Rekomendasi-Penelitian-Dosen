@@ -11990,6 +11990,13 @@ textarea.form-control-lg {
   border: 0 !important;
 }
 
+.navbar-brand {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: white;
+}
+
+
 .stretched-link::after {
   position: absolute;
   top: 0;
@@ -15935,7 +15942,7 @@ header.masthead {
   background-color: #343a40;
   background: url("../assets/img/bg.masthead.webp") no-repeat center center;
   background-size: cover;
-}
+} 
 header.masthead:before {
   content: "";
   position: absolute;
@@ -15959,6 +15966,19 @@ header.masthead h1, header.masthead .h1 {
   }
 }
 
+/* Move the search bar further down the masthead so it sits below the main header text */
+header.masthead .masthead-search {
+  margin-top: 1.5rem;
+}
+@media (min-width: 768px) {
+  header.masthead .masthead-search {
+    margin-top: 4rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 .showcase .showcase-text {
   padding: 3rem;
 }
@@ -15971,6 +15991,73 @@ header.masthead h1, header.masthead .h1 {
     padding: 7rem;
   }
 }
+
+/* Topics column: scrollable list of clickable topics */
+.topic-list {
+  max-height: 520px;
+}
+.topic-list .card-body {
+  padding: 0.75rem;
+}
+.topic-list .list-group {
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 6px; /* allow space for scrollbar */
+}
+.topic-item {
+  cursor: pointer;
+}
+.topic-item .topic-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-block;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #007bff, #0056d6);
+  box-shadow: 0 0 0 6px rgba(0,123,255,0.07) inset;
+}
+.topic-item:hover {
+  background-color: rgba(0,0,0,0.03);
+}
+
+/* University intro card (left of topics) */
+.university-intro h5 {
+  font-weight: 700;
+}
+.university-intro p {
+  line-height: 1.45;
+}
+/* Images removed from intro; no image-specific styles needed */
+
+/* Site footer styles (matches provided layout, no images) */
+.site-footer {
+  background-color: #ffffff;
+  color: #2d2d2d;
+}
+.site-footer a {
+  color: #0b60b8;
+  text-decoration: none;
+}
+.site-footer a:hover {
+  text-decoration: underline;
+}
+.site-footer .border-top {
+  margin-bottom: 0;
+}
+.site-footer h6 {
+  font-weight: 700;
+}
+.site-footer .small {
+  font-size: 0.85rem;
+}
+
+/* Scroll to top button adjustments (desktop priority) */
+#scrollTop {
+  display: none; /* controlled by JS */
+  align-items: center;
+  justify-content: center;
+}
+
+
 
 .testimonials {
   padding-top: 7rem;
@@ -16036,4 +16123,8 @@ footer.footer {
 .expertise-list {
   max-height: 68px;
   overflow-y: auto;
+}
+
+.advancesearch {
+  margin-left: 785px;
 }

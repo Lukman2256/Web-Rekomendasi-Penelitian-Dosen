@@ -183,7 +183,19 @@ def api_rekomendasi():
 
 @app.route('/')
 def home():
-    return render_template('index.html')
+    # Get departments with lecturer counts for topics column
+    query_departments = text("""
+        SELECT d.id, d.name_dept, COUNT(l.id) AS count
+        FROM departments d
+        LEFT JOIN lecturers l ON l.departments_id = d.id
+        GROUP BY d.id
+        ORDER BY d.name_dept
+    """)
+    with engine.connect() as connection:
+        departments_result = connection.execute(query_departments)
+        departments = [row._asdict() for row in departments_result.fetchall()]
+
+    return render_template('index.html', departments=departments)
 
 @app.route('/profile/<identifier>')
 def view_profile(identifier):
@@ -261,27 +273,47 @@ def view_profile(identifier):
 
 @app.route('/lecturers')
 def lecturers_page():
-    # Get all departments for filter
-    query_departments = text("SELECT id, name_dept FROM departments ORDER BY name_dept")
+    # Get departments with counts for the filter dropdown
+    query_departments = text("""
+        SELECT d.id, d.name_dept, COUNT(l.id) AS count
+        FROM departments d
+        LEFT JOIN lecturers l ON l.departments_id = d.id
+        GROUP BY d.id
+        ORDER BY d.name_dept
+    """)
+
+    department_filter = request.args.get('department', '')
+
     with engine.connect() as connection:
         departments_result = connection.execute(query_departments)
         departments = [row._asdict() for row in departments_result.fetchall()]
-    
-    # Get all lecturers with their department info
-    query_lecturers = text("""
-        SELECT l.code_lec, l.name, l.expertise, l.nip, l.nidn, l.email, d.name_dept
-        FROM lecturers l
-        LEFT JOIN departments d ON l.departments_id = d.id
-        ORDER BY l.name
-    """)
-    
-    with engine.connect() as connection:
-        lecturers_result = connection.execute(query_lecturers)
+
+        # Build lecturers query; apply department filter when provided
+        if department_filter:
+            query_lecturers = text("""
+                SELECT l.code_lec, l.name, l.expertise, l.nip, l.nidn, l.email, d.name_dept
+                FROM lecturers l
+                LEFT JOIN departments d ON l.departments_id = d.id
+                WHERE d.name_dept = :department
+                ORDER BY l.name
+            """)
+            params = {"department": department_filter}
+        else:
+            query_lecturers = text("""
+                SELECT l.code_lec, l.name, l.expertise, l.nip, l.nidn, l.email, d.name_dept
+                FROM lecturers l
+                LEFT JOIN departments d ON l.departments_id = d.id
+                ORDER BY l.name
+            """)
+            params = {}
+
+        lecturers_result = connection.execute(query_lecturers, params)
         lecturers = [row._asdict() for row in lecturers_result.fetchall()]
-    
+
     return render_template('lecturers.html', 
                          lecturers=lecturers,
-                         departments=departments)
+                         departments=departments,
+                         selected_department=department_filter)
 
 @app.route('/api/lecturers')
 def api_lecturers():

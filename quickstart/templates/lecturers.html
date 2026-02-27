@@ -16,46 +16,43 @@
         </div>
     </div>
 
-    <!-- Search Section -->
-    <div class="row mb-4">
-        <div class="col-md-8 mx-auto">
-            <div class="card">
-                <div class="card-body">
-                    <div class="row align-items-center">
-                        <div class="col-md-3">
-                            <label for="searchInput" class="form-label">Search:</label>
-                        </div>
-                        <div class="col-md-9">
-                            <input type="text" class="form-control" id="searchInput" placeholder="Search by name or code...">
-                        </div>
+    <!-- Search & Filter Section -->
+<div class="row mb-4">
+    <div class="col-lg-10 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="row g-3 align-items-center">
+                    
+                    <!-- Search -->
+                    <div class="col-md-7">
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="searchInput" 
+                            placeholder="Search by lecturer name or code..."
+                        >
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Filter Section -->
-    <div class="row mb-4">
-        <div class="col-md-6 mx-auto">
-            <div class="card">
-                <div class="card-body">
-                    <div class="row align-items-center">
-                        <div class="col-md-4">
-                            <label for="departmentFilter" class="form-label">Department:</label>
-                        </div>
-                        <div class="col-md-8">
-                            <select class="form-select" id="departmentFilter">
-                                <option value="">All Departments</option>
-                                {% for dept in departments %}
-                                <option value="{{ dept }}">{{ dept }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
+                    <!-- Department Filter -->
+                    <div class="col-md-5">
+                        <select class="form-select" id="departmentFilter">
+                            <option value="">All Departments</option>
+                            {% for dept in departments %}
+                            <option value="{{ dept.name_dept }}"
+                                {% if dept.name_dept == selected_department %}selected{% endif %}>
+                                {{ dept.name_dept }}
+                                {% if dept.count is defined %} ({{ dept.count }}){% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
                     </div>
+
                 </div>
             </div>
         </div>
     </div>
+</div>
+
 
     <!-- Lecturers Grid -->
     <div class="row" id="lecturersGrid">
@@ -114,6 +111,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     searchInput.addEventListener('input', filterLecturers);
     departmentFilter.addEventListener('change', filterLecturers);
+    // Apply initial filter if a department is pre-selected
+    filterLecturers();
 });
 </script>
 {% endblock %} 
